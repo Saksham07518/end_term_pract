@@ -1,39 +1,28 @@
-// create  a conter application with the foloowing features :
-// 1. Increment Button
-// 2. Decrement button
-// 3. Reset Button
-// Display the updated count on the screen 
+// create a react application with the following pages :
+// 1. Home
+// 2. About
+// 3. Contact
+// Implement routing using react router so that navigation between pages works without reloading the page
 
-import { useState } from "react";
+import { BrowserRouter , Routes, Route } from "react-router-dom";
 
-function App(){
+import Navbar from "./components/Navbar";
+import Home from "./components/Home";
+import About from "./components/About";
+import Contact from "./components/Contact";
 
-  const [count,setCount] = useState(0);
+function App() {
+  return (
+    <BrowserRouter>
+      <Navbar />
 
-  function Increment(){
-    setCount(count + 1);
-  }
-
-  function Decrement(){
-    if (count > 0){
-    setCount(count - 1);
-  }
-
-  }
-
-  function Reset(){
-    setCount(0);
-  }
-
-  return(
-    <>
-    <h1>React Counter</h1>
-    <h1>{count}</h1>
-    <button onClick={Increment}>+</button>
-    <button onClick={Decrement}>-</button>
-    <button onClick={Reset}>Reset</button>
-    </>
-  )
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
